@@ -1,63 +1,68 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { SiteImage } from "@/components/site-image";
-import { about, philosophy, process, team, vision } from "@/data/studio";
+import { about, philosophy, pillars, vision } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "Studio",
-  description: "About DOT THREE Design Studio: our philosophy, vision, team and process.",
+  description: "About DOT THREE Design Studio: our vision, philosophy and approach.",
 };
 
 export default function AboutPage() {
+  const beliefs = [
+    { title: vision.title, body: vision.body },
+    { title: vision.secondaryTitle, body: vision.secondaryBody },
+    { title: philosophy.title, body: philosophy.body },
+  ];
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
-      <p className="eyebrow">About us</p>
-      <h1 className="display mt-4 text-6xl">Manifesting dreams</h1>
-      <div className="mt-12 grid gap-12 md:grid-cols-2">
-        <p className="text-ink-soft text-lg leading-8">{about}</p>
-        <SiteImage src="/images/studio/about-detail.webp" alt="Detail of a spiral stone carving" className="w-full" />
-      </div>
+      <section className="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p className="eyebrow">The studio</p>
+          <h1 className="display mt-4 text-5xl sm:text-6xl">Manifesting dreams</h1>
+          <p className="text-ink-soft mt-8 text-lg leading-8">{about}</p>
+        </div>
+        <ImageReveal className="overflow-hidden">
+          <SiteImage
+            src="/images/studio/vision.webp"
+            alt="Contemporary house with a sloping roof"
+            className="aspect-[4/3] w-full object-cover"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        </ImageReveal>
+      </section>
 
-      <section className="mt-24 grid gap-12 md:grid-cols-2">
-        <SiteImage src="/images/studio/vision.webp" alt="Contemporary house with a sloping roof" className="w-full" />
-        <div className="space-y-10 self-center">
-          <div>
-            <h2 className="display text-accent text-4xl">{vision.title}</h2>
-            <p className="text-ink-soft mt-3">{vision.body}</p>
-          </div>
-          <div>
-            <h2 className="display text-accent text-4xl">{vision.secondaryTitle}</h2>
-            <p className="text-ink-soft mt-3">{vision.secondaryBody}</p>
-          </div>
-          <div>
-            <h2 className="display text-accent text-4xl">{philosophy.title}</h2>
-            <p className="text-ink-soft mt-3">{philosophy.body}</p>
-          </div>
+      <section className="mt-28">
+        <p className="eyebrow">What we believe</p>
+        <div className="mt-8 grid gap-10 md:grid-cols-3">
+          {beliefs.map((b, i) => (
+            <Reveal key={b.title} delay={i * 0.1} className="border-greige border-t pt-6">
+              <h2 className="display text-accent text-3xl">{b.title}</h2>
+              <p className="text-ink-soft mt-3">{b.body}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="mt-24">
-        <p className="eyebrow">Meet our team</p>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {team.map((m) => (
-            <li key={m.name} className="border-greige border-t pt-4">
-              <p className="display text-2xl">{m.name}</p>
-              <p className="text-ink-soft text-sm">{m.role}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-24">
-        <p className="eyebrow">How we work</p>
+      <section className="mt-28">
+        <p className="eyebrow">Our approach</p>
         <ol className="mt-8 grid gap-10 md:grid-cols-3">
-          {process.map((s) => (
-            <li key={s.step}>
-              <p className="display text-accent text-4xl">{s.step}</p>
-              <h3 className="mt-2 text-lg">{s.title}</h3>
-              <p className="text-ink-soft mt-2 text-sm">{s.body}</p>
-            </li>
+          {pillars.map((p, i) => (
+            <Reveal as="li" key={p.title} delay={i * 0.1}>
+              <p className="display text-greige text-5xl">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="display mt-3 text-3xl">{p.title}</h3>
+              <p className="text-ink-soft mt-2">{p.body}</p>
+            </Reveal>
           ))}
         </ol>
+        <Link
+          href="/consultation/"
+          className="bg-ink text-paper hover:bg-accent mt-16 inline-block rounded-full px-7 py-4 text-sm"
+        >
+          Book a consultation
+        </Link>
       </section>
     </div>
   );

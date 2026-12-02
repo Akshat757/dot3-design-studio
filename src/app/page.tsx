@@ -3,7 +3,7 @@ import { Counter } from "@/components/home/counter";
 import { Hero } from "@/components/home/hero";
 import { Marquee } from "@/components/home/marquee";
 import { ProcessTimeline } from "@/components/home/process-timeline";
-import { ProjectReel } from "@/components/home/project-reel";
+import { BodyIcon, MindIcon, PhilosophyOrnaments, SpiritIcon } from "@/components/home/philosophy-ornaments";
 import { ScrollWords } from "@/components/home/scroll-words";
 import { Magnetic } from "@/components/motion/magnetic";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
@@ -12,9 +12,14 @@ import { site } from "@/config/site";
 import { projectImageSrc, projects } from "@/data/projects";
 import { philosophy, pillars, process, services, stats } from "@/data/studio";
 
+const threeDots = [
+  { label: "Mind", Icon: MindIcon },
+  { label: "Body", Icon: BodyIcon },
+  { label: "Spirit", Icon: SpiritIcon },
+];
+
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
-  const serviceTitle = (id: string) => services.find((s) => s.id === id)?.title ?? "";
 
   return (
     <>
@@ -28,48 +33,33 @@ export default function Home() {
         }))}
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-8 sm:py-40">
-        <Reveal>
-          <p className="eyebrow">Our philosophy · {philosophy.title}</p>
-        </Reveal>
-        <ScrollWords
-          text={philosophy.body}
-          className="display mt-8 text-3xl leading-snug sm:text-5xl sm:leading-tight"
-        />
-        <div className="mt-16 flex gap-3" aria-hidden>
-          {["Mind", "Body", "Spirit"].map((w, i) => (
-            <Reveal key={w} delay={i * 0.15} className="flex items-center gap-3">
-              <span className="bg-accent size-3 rounded-full" />
-              <span className="eyebrow pr-6">{w}</span>
-            </Reveal>
-          ))}
+      <section className="relative mx-auto max-w-7xl px-4 py-28 sm:px-8 sm:py-40">
+        <PhilosophyOrnaments />
+        <div className="relative lg:px-36 xl:px-40">
+          <Reveal>
+            <p className="eyebrow">Our philosophy · {philosophy.title}</p>
+          </Reveal>
+          <ScrollWords
+            text={philosophy.body}
+            className="display mt-8 text-3xl leading-snug sm:text-5xl sm:leading-tight"
+          />
+          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-4" aria-hidden>
+            {threeDots.map(({ label, Icon }, i) => (
+              <Reveal key={label} delay={i * 0.15} className="flex items-center gap-3">
+                <Icon className="text-accent size-10 lg:hidden" />
+                <span className="bg-accent hidden size-3 rounded-full lg:block" />
+                <span className="eyebrow">{label}</span>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       <Marquee words={site.disciplines} />
 
-      <ProjectReel
-        items={featured.map((p) => ({
-          href: `/projects/${p.slug}/`,
-          src: projectImageSrc(p.slug, 0),
-          alt: p.images[0].alt,
-          name: p.name,
-          meta: [serviceTitle(p.category), p.location ?? p.concept].filter(Boolean).join(" · "),
-        }))}
-      >
-        <div className="flex items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Selected work</p>
-            <h2 className="display mt-3 text-5xl sm:text-7xl">Projects</h2>
-          </div>
-          <Link href="/projects/" className="text-sm underline-offset-4 hover:underline">
-            All {projects.length} projects →
-          </Link>
-        </div>
-      </ProjectReel>
 
       <section className="mx-auto max-w-7xl px-4 py-28 sm:px-8">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-3">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1} className="border-greige border-t pt-6">
               <p className="display text-6xl sm:text-7xl">
@@ -108,10 +98,17 @@ export default function Home() {
       <section className="bg-stone py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
-            <p className="eyebrow">Our services</p>
-            <h2 className="display mt-3 text-5xl sm:text-7xl">Six disciplines, one studio</h2>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow">Our services</p>
+                <h2 className="display mt-3 text-5xl sm:text-7xl">Three services, one studio</h2>
+              </div>
+              <Link href="/services/" className="text-sm underline-offset-4 hover:underline">
+                Explore services →
+              </Link>
+            </div>
           </Reveal>
-          <ul className="bg-greige mt-14 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="bg-greige mt-14 grid gap-px md:grid-cols-3">
             {services.map((s, i) => (
               <Reveal as="li" key={s.id} delay={(i % 3) * 0.1} className="group bg-stone relative overflow-hidden">
                 <div className="bg-ink absolute inset-0 translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0" />
@@ -120,7 +117,7 @@ export default function Home() {
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 className="display mt-6 text-3xl">{s.title}</h3>
-                  <p className="text-ink-soft group-hover:text-greige mt-2 text-sm transition-colors">{s.blurb}</p>
+                  <p className="text-ink-soft group-hover:text-greige mt-2 text-sm transition-colors">{s.summary}</p>
                 </div>
               </Reveal>
             ))}

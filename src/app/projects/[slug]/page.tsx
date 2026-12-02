@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteImage } from "@/components/site-image";
 import { getProject, projectImageSrc, projects } from "@/data/projects";
-import { services } from "@/data/studio";
 
 export const dynamicParams = false;
 
@@ -31,12 +30,19 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
-  const category = services.find((s) => s.id === project.category)?.title;
-  const facts = [
-    { label: "Category", value: category ?? "" },
-    ...(project.location ? [{ label: "Location", value: project.location }] : []),
-    ...project.facts,
+  const { specs, estimated } = project;
+  const rows: { key: keyof typeof specs | "location"; label: string; value?: string }[] = [
+    { key: "type", label: "Project type", value: specs.type },
+    { key: "builtUp", label: "Built-up area", value: specs.builtUp },
+    { key: "configuration", label: "Configuration", value: specs.configuration },
+    { key: "plot", label: "Plot size", value: specs.plot },
+    // TODO(client): confirm locations; projects without one fall back to the studio's home city as an estimate.
+    { key: "location", label: "Location", value: project.location ?? "Indore, Madhya Pradesh" },
+    { key: "scope", label: "Scope of work", value: specs.scope },
   ];
+  const isEstimate = (key: string) =>
+    key === "location" ? !project.location : (estimated as string[]).includes(key);
+  const hasEstimates = rows.some((r) => r.value && isEstimate(r.key));
 
   return (
     <article>
@@ -52,14 +58,31 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           <h1 className="display mt-3 text-5xl sm:text-6xl">{project.name}</h1>
           <p className="text-ink-soft mt-8 text-lg leading-8">{project.description}</p>
         </div>
-        <dl className="border-greige space-y-5 self-start border-t pt-6">
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt className="eyebrow">{f.label}</dt>
-              <dd className="mt-1">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <section aria-labelledby="specs-heading" className="bg-stone self-start p-6 sm:p-8">
+          <h2 id="specs-heading" className="eyebrow">
+            Project details
+          </h2>
+          <dl className="divide-greige mt-4 divide-y">
+            {rows
+              .filter((r) => r.value)
+              .map((r) => (
+                <div key={r.key} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3.5 text-sm">
+                  <dt className="text-ink-soft">{r.label}</dt>
+                  <dd>
+                    {r.value}
+                    {isEstimate(r.key) && (
+                      <span className="text-ink-soft ml-1.5 text-[11px] tracking-wide" title="Estimated">
+                        est.
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+          </dl>
+          {hasEstimates && (
+            <p className="text-ink-soft mt-4 text-xs">Figures marked est. are approximate.</p>
+          )}
+        </section>
       </div>
 
       {project.images.length > 1 && (

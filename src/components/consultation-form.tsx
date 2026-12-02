@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { services } from "@/data/studio";
+import { categories } from "@/data/studio";
 import {
   type Booking,
   bookingSlots,
@@ -119,7 +119,7 @@ function BookingForm() {
 
           <Chips
             label="Project type"
-            options={services.map((s) => s.title)}
+            options={categories.map((s) => s.title)}
             value={form.projectType}
             onChange={(v) => set("projectType", v)}
             error={show("projectType")}

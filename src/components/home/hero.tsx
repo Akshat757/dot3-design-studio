@@ -46,6 +46,15 @@ export function Hero({ slides, disciplines }: { slides: HeroSlide[]; disciplines
             exit={{ opacity: 0 }}
             transition={{ duration: 1.6, ease: "easeInOut" }}
           >
+            {/* Portrait phones: a soft blurred fill behind the full, uncropped render. */}
+            <Image
+              src={slide.src}
+              alt=""
+              aria-hidden
+              fill
+              sizes="100vw"
+              className="scale-110 object-cover opacity-60 blur-2xl sm:hidden"
+            />
             <motion.div
               className="relative h-full w-full"
               initial={reduce ? false : { scale: 1.15 }}
@@ -58,7 +67,7 @@ export function Hero({ slides, disciplines }: { slides: HeroSlide[]; disciplines
                 fill
                 priority={index === 0}
                 sizes="100vw"
-                className="object-cover"
+                className="object-contain object-[50%_14%] max-sm:scale-90 sm:object-cover sm:object-center"
               />
             </motion.div>
           </motion.div>
@@ -67,7 +76,7 @@ export function Hero({ slides, disciplines }: { slides: HeroSlide[]; disciplines
       <div className="from-ink/80 via-ink/25 to-ink/30 absolute inset-0 -z-10 bg-gradient-to-t" />
 
       <motion.div
-        className="text-paper mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-14 sm:px-8 sm:pb-20"
+        className="text-paper mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-10 sm:px-8 sm:pb-20"
         style={reduce ? undefined : { y: textY, opacity: fade }}
       >
         <motion.p
@@ -93,16 +102,16 @@ export function Hero({ slides, disciplines }: { slides: HeroSlide[]; disciplines
           ))}
         </h1>
         <motion.div
-          className="mt-10 flex flex-wrap items-end justify-between gap-8"
+          className="mt-8 flex flex-wrap items-end justify-between gap-6 sm:mt-10 sm:gap-8"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: delay + 0.7 }}
         >
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3 sm:gap-4">
             <Magnetic>
               <Link
                 href="/projects/"
-                className="bg-paper text-ink hover:bg-greige inline-block rounded-full px-7 py-4 text-sm"
+                className="bg-paper text-ink hover:bg-greige inline-block rounded-full px-5 py-3 text-sm sm:px-7 sm:py-4"
               >
                 View our work
               </Link>
@@ -110,16 +119,14 @@ export function Hero({ slides, disciplines }: { slides: HeroSlide[]; disciplines
             <Magnetic>
               <Link
                 href="/questionnaire/"
-                className="border-paper hover:bg-paper hover:text-ink inline-block rounded-full border px-7 py-4 text-sm"
+                className="border-paper hover:bg-paper hover:text-ink inline-block rounded-full border px-5 py-3 text-sm sm:px-7 sm:py-4"
               >
                 Find your needs
               </Link>
             </Magnetic>
           </div>
           <Link href={slide.href} className="group text-right" data-cursor="View">
-            <span className="text-paper/70 block text-xs tracking-[0.3em] tabular-nums">
-              {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-            </span>
+            <span className="text-paper/70 block text-xs tracking-[0.3em] uppercase">Featured</span>
             <span className="display mt-1 block text-2xl group-hover:underline">{slide.name}</span>
             <span className="bg-paper/25 mt-3 block h-px w-40 overflow-hidden">
               {!reduce && (

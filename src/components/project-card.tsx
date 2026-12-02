@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { type Project, projectImageSrc } from "@/data/projects";
-import { services } from "@/data/studio";
+import { categories } from "@/data/studio";
 import { ImageReveal } from "./motion/reveal";
 import { SiteImage } from "./site-image";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const category = services.find((s) => s.id === project.category)?.title;
+  const category = categories.find((s) => s.id === project.category)?.title;
   return (
     <Link href={`/projects/${project.slug}/`} className="group block" data-cursor="View">
       <ImageReveal className="bg-mist overflow-hidden">

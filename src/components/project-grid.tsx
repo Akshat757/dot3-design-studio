@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import type { Project } from "@/data/projects";
-import { type ServiceId, services } from "@/data/studio";
+import { type CategoryId, categories } from "@/data/studio";
 import { ProjectCard } from "./project-card";
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
-  const [filter, setFilter] = useState<ServiceId | "all">("all");
-  const usedCategories = services.filter((s) => projects.some((p) => p.category === s.id));
+  const [filter, setFilter] = useState<CategoryId | "all">("all");
+  const usedCategories = categories.filter((s) => projects.some((p) => p.category === s.id));
   const visible = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (

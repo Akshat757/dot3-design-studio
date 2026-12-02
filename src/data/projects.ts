@@ -1,4 +1,4 @@
-import type { ServiceId } from "./studio";
+import type { CategoryId } from "./studio";
 
 // `source` points at the image extracted from the client's deck (assets/portfolio-pdf/<deck>/<file>).
 // `npm run images` converts each one to public/images/projects/<slug>/<index>.webp.
@@ -8,13 +8,24 @@ export type ProjectImage = {
   alt: string;
 };
 
+export type ProjectSpecs = {
+  type: string;
+  builtUp?: string;
+  configuration?: string;
+  plot?: string;
+  scope: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
   concept?: string;
-  category: ServiceId;
+  category: CategoryId;
   location?: string;
-  facts: { label: string; value: string }[];
+  /** Key specifications shown on the project page. */
+  specs: ProjectSpecs;
+  /** Spec fields that are estimates (shown with an "est." mark). TODO(client): confirm and clear. */
+  estimated: (keyof ProjectSpecs)[];
   summary: string;
   description: string;
   images: ProjectImage[];
@@ -29,7 +40,14 @@ export const projects: Project[] = [
     name: "Kalantri Mansion",
     concept: "House of Grids",
     category: "residential",
-    facts: [{ label: "Plot", value: "2,400 sq ft" }],
+    specs: {
+      type: "Residential · Bungalow",
+      builtUp: "4,300 sq ft",
+      configuration: "4 BHK + home office",
+      plot: "2,400 sq ft",
+      scope: "Architecture, interiors, site supervision",
+    },
+    estimated: ["builtUp", "configuration", "scope"],
     summary: "A contemporary residence that begins on the first floor for an elevated way of living.",
     description:
       "The House of Grids sits on a 2,400 sq ft plot and is designed to start on the first floor for an elevated living experience. A spacious open-plan living and dining area flows into a modern kitchen, with a dedicated home office, smart-home technology, energy-efficient appliances and refined fixtures. Balconies and outdoor spaces offer room to relax, while large windows fill the home with natural light.",
@@ -48,7 +66,14 @@ export const projects: Project[] = [
     name: "Panchal Mansion",
     concept: "The Air Mansion",
     category: "residential",
-    facts: [{ label: "Plot", value: "5,000 sq ft" }],
+    specs: {
+      type: "Residential · Courtyard house",
+      builtUp: "6,800 sq ft",
+      configuration: "5 BHK with double-height living",
+      plot: "5,000 sq ft",
+      scope: "Architecture, interiors, landscape",
+    },
+    estimated: ["builtUp", "configuration", "scope"],
     summary: "A courtyard home with double-height living spaces and a water body at its heart.",
     description:
       "Designed on a 5,000 sq ft plot, the Air Mansion is organised around a central courtyard that acts as the heart of the home. The living and drawing rooms rise to double-height ceilings for light and ventilation, and a serene water body inside the living room connects indoors and out. Large glass doors and carefully placed windows create cross ventilation, while stone, wood and lush landscaping make it a calm, elegant retreat.",
@@ -65,10 +90,14 @@ export const projects: Project[] = [
     concept: "Silver Spring Commercial",
     category: "commercial",
     location: "Silver Spring Business Park, Bypass, Indore",
-    facts: [
-      { label: "Plot", value: "9,000 sq ft" },
-      { label: "Built-up", value: "20,000 sq ft" },
-    ],
+    specs: {
+      type: "Commercial · Corporate headquarters",
+      builtUp: "20,000 sq ft",
+      configuration: "Offices, conference rooms, open-plan workspace",
+      plot: "9,000 sq ft",
+      scope: "Architecture, design & supervision",
+    },
+    estimated: ["scope"],
     summary: "A 20,000 sq ft corporate headquarters built for collaboration.",
     description:
       "Designed for Shakti Pump on a 9,000 sq ft plot in Silver Spring Business Park, the building offers 20,000 sq ft of built-up area. An efficient layout maximises usable space and meets modern building standards, with expansive offices, conference rooms and an open-plan work environment that encourages collaboration and productivity.",
@@ -84,7 +113,14 @@ export const projects: Project[] = [
     concept: "Bohemian theme",
     category: "residential",
     location: "Indore",
-    facts: [{ label: "Area", value: "7,000 sq ft" }],
+    specs: {
+      type: "Residential · Farmhouse",
+      builtUp: "7,000 sq ft",
+      configuration: "4 BHK with open-air lounges",
+      plot: "1 acre",
+      scope: "Architecture, interiors, landscape",
+    },
+    estimated: ["configuration", "plot", "scope"],
     summary: "A relaxed bohemian retreat of earthy tones, handcrafted textures and lush landscape.",
     description:
       "A 7,000 sq ft farmhouse designed as a relaxed bohemian retreat, blending earthy tones, natural materials, handcrafted textures and a lush landscape. Indoor and outdoor spaces flow together, with warm, informal areas that invite relaxation, gathering and a connection with nature.",
@@ -105,7 +141,14 @@ export const projects: Project[] = [
     concept: "Hotel of 24 rooms",
     category: "hospitality",
     location: "Ujjain",
-    facts: [{ label: "Rooms", value: "24" }],
+    specs: {
+      type: "Hospitality · Hotel",
+      builtUp: "14,500 sq ft",
+      configuration: "24 guest rooms",
+      plot: "4,800 sq ft",
+      scope: "Architecture, interiors",
+    },
+    estimated: ["builtUp", "plot", "scope"],
     summary: "A 24-room hotel blending comfort with modern convenience.",
     description:
       "The 24-room hotel in Ujjain gives guests comfort and modern convenience. Every room uses modular furniture that saves space without losing style, a computerised check-in and check-out keeps arrivals smooth, and high-speed Wi-Fi, smart TVs and energy-efficient lighting complete a contemporary stay.",
@@ -118,7 +161,13 @@ export const projects: Project[] = [
     slug: "she-think-office",
     name: "SHE Think Office",
     category: "commercial",
-    facts: [{ label: "Area", value: "1,450 sq ft" }],
+    specs: {
+      type: "Commercial · Office interior",
+      builtUp: "1,450 sq ft",
+      configuration: "Workstations, meeting rooms, informal zones",
+      scope: "Interior design, site supervision",
+    },
+    estimated: ["scope"],
     summary: "A refined 1,450 sq ft workplace planned for different ways of working.",
     description:
       "SHE Think is a contemporary 1,450 sq ft office designed to be refined, functional and inspiring. Workstations, collaborative areas, meeting spaces and informal zones support different modes of work, while clear circulation and an organised layout keep the office easy to use without compromising its look.",
@@ -136,7 +185,14 @@ export const projects: Project[] = [
     name: "Maru Mansion",
     concept: "Architectural elevation design",
     category: "residential",
-    facts: [],
+    specs: {
+      type: "Residential · Bungalow",
+      builtUp: "3,800 sq ft",
+      configuration: "4 BHK",
+      plot: "2,700 sq ft",
+      scope: "Elevation design",
+    },
+    estimated: ["builtUp", "configuration", "plot"],
     summary: "A façade balancing modern clean lines with warmth and elegance.",
     description:
       "The elevation of Maru Mansion balances modern aesthetics, elegance and function. Clean lines, well-defined forms and a harmonious mix of materials give it a distinctive exterior, while planned textures, colours and finishes add character. Balanced proportions and contemporary detailing create a timeless expression that blends luxury with simplicity.",
@@ -150,7 +206,14 @@ export const projects: Project[] = [
     name: "Residential Bungalow",
     category: "residential",
     location: "Ujjain, Madhya Pradesh",
-    facts: [],
+    specs: {
+      type: "Residential · Bungalow",
+      builtUp: "3,200 sq ft",
+      configuration: "3 BHK",
+      plot: "2,250 sq ft",
+      scope: "Architecture, interiors",
+    },
+    estimated: ["builtUp", "configuration", "plot", "scope"],
     summary: "A comfortable modern family home planned around light and ventilation.",
     description:
       "A residential bungalow in Ujjain designed as a comfortable, modern home, with well-planned living, dining, bedrooms, kitchen and outdoor areas. The design focuses on natural light, ventilation, function and a simple modern aesthetic.",
@@ -164,7 +227,14 @@ export const projects: Project[] = [
     name: "Evara Mansion",
     category: "residential",
     location: "Nalkheda, Madhya Pradesh",
-    facts: [],
+    specs: {
+      type: "Residential · Bungalow",
+      builtUp: "5,200 sq ft",
+      configuration: "4 BHK with family lounge",
+      plot: "4,000 sq ft",
+      scope: "Architecture, landscape, site supervision",
+    },
+    estimated: ["builtUp", "configuration", "plot", "scope"],
     summary: "A contemporary family bungalow with warm lighting and textured surfaces.",
     description:
       "Evara Mansion is a residential bungalow in Nalkheda designed as a comfortable, modern family home focused on function, privacy, natural light and ventilation. Clean forms, balanced proportions, neutral materials, textured surfaces and warm lighting define the architecture, while landscaped areas and outdoor seating make room for relaxation and family gatherings.",
@@ -181,7 +251,14 @@ export const projects: Project[] = [
     concept: "Contemporary-classical",
     category: "residential",
     location: "Betma, Madhya Pradesh",
-    facts: [],
+    specs: {
+      type: "Residential · Bungalow",
+      builtUp: "4,600 sq ft",
+      configuration: "5 BHK",
+      plot: "3,500 sq ft",
+      scope: "Architecture, elevation design",
+    },
+    estimated: ["builtUp", "configuration", "plot", "scope"],
     summary: "A grand symmetrical façade pairing classical detailing with warm modern materials.",
     description:
       "A grand, elegant contemporary-classical elevation with balanced proportions and refined decorative detailing: a symmetrical composition, prominent columns, framed openings, ornamental railings, patterned screens and a clean white palette. Warm timber and large glazing add contrast, and the landscaped frontage and integrated lighting complete a sophisticated, welcoming residence.",
@@ -196,7 +273,14 @@ export const projects: Project[] = [
     concept: "Hotel",
     category: "hospitality",
     location: "Ujjain",
-    facts: [],
+    specs: {
+      type: "Hospitality · Hotel",
+      builtUp: "18,000 sq ft",
+      configuration: "Guest rooms, restaurant, banquet hall",
+      plot: "6,000 sq ft",
+      scope: "Architecture, design & supervision",
+    },
+    estimated: ["builtUp", "configuration", "plot", "scope"],
     summary: "A contemporary hotel balancing guest comfort and visual appeal.",
     description:
       "Akshay Palace is a contemporary hospitality project in Ujjain designed to give guests a comfortable, welcoming and memorable stay. The architecture balances function and visual appeal, with spaces planned around hospitality needs and guest movement.",
@@ -210,7 +294,14 @@ export const projects: Project[] = [
     name: "Khandelwal Mansion",
     concept: "House of Sun",
     category: "residential",
-    facts: [{ label: "Plot", value: "3,600 sq ft" }],
+    specs: {
+      type: "Residential · Luxury bungalow",
+      builtUp: "5,600 sq ft",
+      configuration: "4 BHK + home office, gym and pool",
+      plot: "3,600 sq ft",
+      scope: "Architecture, interiors, landscape",
+    },
+    estimated: ["builtUp", "configuration", "scope"],
     summary: "A luxurious bungalow open on three sides to sunlight and outdoor living.",
     description:
       "The House of Sun is a luxurious bungalow on a 3,600 sq ft plot, open on three sides to maximise natural light and outdoor living. An open-plan layout includes a modern living area and flexible spaces such as a home office or gym. High-end finishes, smart-home technology and sustainable features combine with landscaped gardens, an entertaining patio and a pool.",
@@ -227,7 +318,14 @@ export const projects: Project[] = [
     concept: "Commercial complex",
     category: "commercial",
     location: "Khachrod",
-    facts: [{ label: "Use", value: "Showrooms + residences" }],
+    specs: {
+      type: "Mixed use · Showrooms and residences",
+      builtUp: "24,000 sq ft",
+      configuration: "Ground-floor showrooms, apartments above",
+      plot: "8,000 sq ft",
+      scope: "Architecture, construction supervision",
+    },
+    estimated: ["builtUp", "plot", "scope"],
     summary: "A mixed-use complex with glass-fronted showrooms below and homes above.",
     description:
       "A mixed-use complex that makes the most of its site while building brand value. Ground-floor showrooms with expansive glass façades draw foot traffic, contemporary residential units above enjoy views and easy access to amenities, and shared facilities such as a rooftop garden and fitness centre serve both businesses and residents.",
@@ -243,7 +341,14 @@ export const projects: Project[] = [
     name: "NBK Paint Factory",
     concept: "Sunlight Shell",
     category: "commercial",
-    facts: [{ label: "Plot", value: "12,000 sq ft" }],
+    specs: {
+      type: "Industrial · Paint factory",
+      builtUp: "8,500 sq ft",
+      configuration: "Storage, mixing, production and packaging zones",
+      plot: "12,000 sq ft",
+      scope: "Architecture, construction",
+    },
+    estimated: ["builtUp", "scope"],
     summary: "A prefabricated factory planned for a clean, efficient production flow.",
     description:
       "Set on a 12,000 sq ft plot, the paint factory uses a prefabricated structure planned for efficient workflow, with zones for raw material storage, mixing, production and packaging. An open plan keeps movement easy, high ceilings and large windows bring in daylight, and energy-efficient lighting and waste management make it an eco-friendly workplace.",
@@ -259,7 +364,13 @@ export const projects: Project[] = [
     name: "Volcanus Institute",
     concept: "Modern institute",
     category: "commercial",
-    facts: [],
+    specs: {
+      type: "Commercial · IT office interior",
+      builtUp: "3,200 sq ft",
+      configuration: "Reception, conference room, 2 director cabins, workstations",
+      scope: "Interior design, site supervision",
+    },
+    estimated: ["builtUp", "scope"],
     summary: "A sleek IT office interior built for creativity and collaboration.",
     description:
       "A modern IT office interior with an open reception, polished concrete floors and bold wall art. A glass-walled conference room with audiovisual equipment, two director cabins with ergonomic furniture and warm lighting, and a main floor of modular workstations balance teamwork with individual focus.",
@@ -275,11 +386,14 @@ export const projects: Project[] = [
     name: "The Farm",
     concept: "Organic farm",
     category: "urban-design",
-    facts: [
-      { label: "Farmhouses", value: "31" },
-      { label: "Plots", value: "9,000–11,000 sq ft" },
-      { label: "Built-up each", value: "1,500 sq ft" },
-    ],
+    specs: {
+      type: "Urban design · Farmhouse master plan",
+      builtUp: "1,500 sq ft per farmhouse",
+      configuration: "31 farmhouses around a fruit farm and pool",
+      plot: "9,000–11,000 sq ft per farmhouse",
+      scope: "Master planning, architecture, landscape",
+    },
+    estimated: ["scope"],
     summary: "A master plan of 31 farmhouses set around a fruit farm and pool.",
     description:
       "A site plan of 31 exclusive farmhouses on plots of 9,000 to 11,000 sq ft. Each offers 1,500 sq ft of built-up space with 1,000 sq ft of ground coverage, and blends indoor and outdoor living with a private sitting area overlooking the fruit farm and a sparkling swimming pool.",

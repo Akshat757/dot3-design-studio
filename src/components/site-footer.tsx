@@ -1,23 +1,10 @@
 import Link from "next/link";
 import { nav, site } from "@/config/site";
-import { services } from "@/data/studio";
-import { Logo } from "./logo";
 
 export function SiteFooter() {
   return (
     <footer className="bg-greige/50 mt-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-8 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Logo />
-          <p className="text-ink-soft mt-4 max-w-sm text-sm">{site.disciplines.join(" · ")}</p>
-          <address className="text-ink-soft mt-6 text-sm leading-6 not-italic">
-            {site.address.lines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </address>
-        </div>
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:grid-cols-2 sm:px-8">
         <div>
           <p className="eyebrow">Explore</p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -34,8 +21,6 @@ export function SiteFooter() {
               </Link>
             </li>
           </ul>
-          <p className="eyebrow mt-8">Services</p>
-          <p className="text-ink-soft mt-4 text-sm">{services.map((s) => s.title).join(" · ")}</p>
         </div>
         <div>
           <p className="eyebrow">Keep in touch</p>
@@ -52,6 +37,11 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href={site.address.mapUrl} target="_blank" rel="noreferrer" className="hover:text-accent">
+                <address className="text-ink-soft not-italic">{site.address.lines.join(", ")}</address>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
